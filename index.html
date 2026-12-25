@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clima Agora — previsão do tempo por cidade com dados em tempo real (API Open-Meteo)." />
+  <title>Clima Agora — Previsão do tempo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232d7dd2'/%3E%3Ccircle cx='13' cy='13' r='6' fill='%23ffd166'/%3E%3Cellipse cx='19' cy='19' rx='8' ry='5' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="sky-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#">🌤️ Clima Agora</a>
+    <form class="search" id="search-form" autocomplete="off">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Buscar cidade... (ex: Santana de Parnaíba)"
+        aria-label="Buscar cidade"
+      />
+      <button type="submit" aria-label="Buscar">🔍</button>
+      <ul class="suggestions" id="suggestions" hidden></ul>
+    </form>
+  </header>
+
+  <main class="wrap">
+
+    <!-- estado: carregando -->
+    <section class="state" id="loading" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Buscando dados do tempo...</p>
+    </section>
+
+    <!-- estado: erro -->
+    <section class="state error" id="error" hidden>
+      <div class="state-ico">😕</div>
+      <p id="error-msg">Não consegui encontrar essa cidade.</p>
+      <button class="btn" id="error-retry">Tentar de novo</button>
+    </section>
+
+    <!-- estado: conteúdo -->
+    <section id="content" hidden>
+      <div class="place-row">
+        <div>
+          <h1 id="place">—</h1>
+          <p id="updated">—</p>
+        </div>
+        <span class="badge">dados ao vivo · Open-Meteo</span>
+      </div>
+
+      <div class="grid">
+        <!-- atual -->
+        <article class="card now">
+          <div class="now-top">
+            <span class="now-ico" id="now-ico">☀️</span>
+            <div>
+              <div class="now-temp"><span id="now-temp">--</span><sup>°C</sup></div>
+              <div class="now-cond" id="now-cond">—</div>
+            </div>
+          </div>
+          <div class="now-details">
+            <div><span>Sensação</span><b id="now-feels">--°</b></div>
+            <div><span>Máx / Mín</span><b id="now-maxmin">--° / --°</b></div>
+            <div><span>Umidade</span><b id="now-humidity">--%</b></div>
+            <div><span>Vento</span><b id="now-wind">-- km/h</b></div>
+          </div>
+        </article>
+
+        <!-- previsão 5 dias -->
+        <article class="card forecast">
+          <h2>Próximos dias</h2>
+          <ul id="forecast-list"></ul>
+        </article>
+      </div>
+
+      <p class="credit">
+        Dados meteorológicos gratuitos por
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+        · Busca de cidades por geocodificação
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Projeto de estudos · HTML, CSS e JavaScript puro com <b>fetch</b> e API REST
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
